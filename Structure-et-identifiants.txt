@@ -1,0 +1,62 @@
+# Structure du projet PHP - Salon de coiffure MD COLOR
+
+http://localhost:90/phpmyadmin/
+
+
+Insérer un administrateur :
+INSERT IGNORE INTO users (username, password) 
+VALUES ('admin', '$2y$10$n7JBSCdJ1Z7dfw3kypAieedgb7nobVmyJZL1v44vjPKLqFj8v1OvK'); 
+admin
+admin2025
+
+Crypter un mot de passe : 
+https://www.bcrypt.fr/
+https://bcrypt-generator.com/
+
+https://home.openweathermap.org/api_keys
+
+salon-mdcolor/
+├── index.php                      # Page principale
+├── config/
+│   └── database.php               # Configuration base de données
+├── includes/
+│   ├── auth.php                   # Gestion authentification
+│   ├── functions.php              # Fonctions utilitaires
+│   └── header.php                 # En-tête commun
+├── api/
+│   ├── clients.php                # API REST pour les clients
+│   ├── auth.php                   # API authentification
+│   ├── export.php                 # Export CSV
+│   ├── weather.php                # API météo
+│   └── top-clients.php            # Top 5 clients
+├── css/
+│   └── styles.css                 # Styles CSS (identique)
+├── images/
+│   ├── favicon.png
+│   ├── favicon2.png
+│   ├── Logo-2.png
+│   └── scissors.png
+├── js/
+│   └── app.js                     # JavaScript principal
+├── sql/
+│   └── create_database.sql        # Script création base
+└── install.php                   # Script d'installation
+
+
+## Fichiers à créer :
+
+### 1. sql/create_database.sql
+### 2. config/database.php
+### 3. includes/auth.php
+### 4. includes/functions.php
+### 5. includes/header.php
+### 6. api/clients.php
+### 7. api/auth.php
+### 8. api/export.php
+### 9. api/weather.php
+### 10. api/top-clients.php
+### 11. js/app.js
+### 12. index.php
+### 13. install.php
+
+Chaque fichier conserve exactement les mêmes fonctionnalités que la version JavaScript originale.

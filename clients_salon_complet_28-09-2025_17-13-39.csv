@@ -1,0 +1,16 @@
+﻿Type,Prénom,Nom,"Adresse mail",Téléphone,"Nombre de visites","Montant dépensé (€)","Niveau de fidélité","Pourcentage fidélité (%)","Date d'enregistrement","Promos dispo (-50%)","Date visite","Montant visite (€)","Description visite","Type prestation"
+CLIENT,Marie,Stuart,marie.stuart@gmail.com,0789586898,1,75.00,Standard,15.0,"28/09/2025 17:11:39",0,,,,
+,,,,,,,,,,,,,,
+CLIENT,Ophélie,Winter,ophelie.winter@gmail.com,06489578965,21,1445.00,Or,100.0,"25/09/2025 11:50:01",2,"26/09/2025 13:11:28",45.00,"Coupe + couleur + brushing","Visite détaillée"
+,,,,,,,,,,,,,,
+CLIENT,Jean-Claude,Lugo,ljc832016@gmail.com,0640510208,1,35.00,Standard,7.0,"21/09/2025 08:42:57",0,,,,
+,,,,,,,,,,,,,,
+"=== STATISTIQUES GLOBALES ==="
+"Total clients",3
+"Clients VIP",1
+"Total visites",23
+"Fidélité moyenne (%)",41
+"Chiffre d'affaires total (€)",1555.00
+"CA année en cours (€)",45.00
+"CA mois en cours (€)",45.00
+"Export généré le","28/09/2025 à 17:13:39"

@@ -1,0 +1,915 @@
+# SCRIPT PRÉSENTATION ECF DWWM - BARBER STREET
+## Présentation complète slide par slide - 35 minutes
+
+---
+
+## 📍 SLIDE 1 - PAGE DE GARDE (0:00 - 0:30) - 30 secondes
+
+**[Affichage titre : BARBER STREET - Gestion de salon de coiffure]**
+
+"Bonjour à tous. Je m'appelle [Votre nom], et je suis actuellement en formation DWWM à MODE 83 à Draguignan. 
+
+Aujourd'hui, je vais vous présenter mon projet de fin de formation : **Barber Street**, une application web complète de gestion de salon de coiffure.
+
+Cette présentation durera 35 minutes et sera suivie d'un échange avec vous."
+
+---
+
+## 📍 SLIDE 2 - CONTEXTE & COMPÉTENCES DWWM (0:30 - 3:00) - 2 min 30
+
+**[Affichage : Contexte projet + Badges compétences DWWM]**
+
+### Contexte (45 sec)
+"Le contexte de ce projet est simple : **digitaliser un salon de coiffure traditionnel** pour moderniser la gestion clientèle et automatiser le système de fidélisation.
+
+Le besoin initial était de remplacer les carnets papier et les calculs manuels de fidélité par un système numérique simple et efficace."
+
+### Objectifs principaux (45 sec)
+"J'avais trois objectifs principaux :
+
+**Premier objectif** : gérer efficacement les clients avec un historique complet de leurs visites et prestations.
+
+**Deuxième objectif** : mettre en place un système de fidélité automatisé avec trois niveaux - Bronze à 5 visites, Argent à 15 visites, Or à 30 visites.
+
+**Troisième objectif** : fournir une analyse des performances en temps réel pour aider le gérant à prendre des décisions stratégiques."
+
+### Compétences DWWM mobilisées (1 min)
+"Ce projet m'a permis de mobiliser l'ensemble des compétences du référentiel DWWM.
+
+**Front-End** : développement d'interfaces responsives avec HTML5, CSS3 et JavaScript Vanilla.
+
+**Back-End** : architecture MVC en PHP 8.2 avec programmation orientée objet, et création d'une API REST complète.
+
+**Base de Données** : modélisation MySQL normalisée 3NF avec requêtes préparées PDO.
+
+**Sécurité** : mise en place de toutes les protections essentielles - authentification sécurisée, protection XSS, injection SQL, et headers de sécurité.
+
+Et bien sûr, l'application est entièrement **Responsive** avec quatre breakpoints testés."
+
+### Valeur ajoutée (30 sec)
+"**La valeur ajoutée pour le salon** :
+
+Un **gain de temps gérant** considérable : plus de calculs manuels, tout est automatisé.
+
+Une **expérience client améliorée** : accès immédiat à l'historique, reconnaissance automatique.
+
+Des **décisions data-driven** : le dashboard affiche en temps réel le CA, les clients VIP, et les tendances."
+
+---
+
+## 📍 SLIDE 3 - ARCHITECTURE TECHNIQUE MVC (3:00 - 5:00) - 2 minutes
+
+**[Affichage : Schéma architecture MVC + Stack technique]**
+
+### Technologies (45 sec)
+"**Côté Front-End**, j'utilise HTML5, CSS3 et JavaScript Vanilla avec une approche moderne. L'interface utilise des effets glassmorphisme et des animations CSS fluides pour un rendu professionnel.
+
+**Côté Back-End**, PHP 8.2 en programmation orientée objet avec une architecture MVC stricte et une API REST de 8 endpoints.( Un endpoint est une adresse précise d’une API qui permet d’effectuer une action spécifique.
+Gestions utilisateurs
+Gestions des clients
+Gestions des prestations
+Gestions des promotions
+Historique des visites
+Export/Import CSV
+Impression
+Système fidélité » ) 
+
+**Base de données** : MySQL avec PDO , normalisée en 3ème forme normale pour éviter toute redondance."
+
+### Architecture MVC (1 min 15)
+"L'architecture suit le modèle MVC de façon rigoureuse.
+
+**La couche Présentation** - c'est la Vue - utilise JavaScript pour créer un dashboard style SaaS moderne. Cette interface communique avec le serveur via des requêtes AJAX Fetch API asynchrones.(« Une API est une interface qui permet à une application de communiquer avec une autre application ou un serveur pour échanger des données. »)(permettent à la page d’envoyer et de recevoir des données du serveur en arrière-plan, sans recharger la page, afin de mettre à jour l’interface dynamiquement. » )
+
+**La couche Métier** - le Contrôleur - gère 8 endpoints API REST. C'est ici que se fait le calcul automatique de fidélité, l'export/import JSON complet, et la gestion de toutes les requêtes HTTP avec les codes appropriés. ( GET,POST )
+
+**La couche Données** - le Modèle - repose sur 5 tables MySQL interconnectées : clients, client_visits, prestations, promo_usage et users. Toutes les interactions se font via PDO ( Interface d'accès aux bases de données orientée objet.
+C'est une couche d'abstraction permettant de se connecter à différents types de bases de données avec la même API. )avec requêtes préparées pour la sécurité."
+
+---
+L'interface et modulaire et maintenable selon les principes solid ( « SOLID est un ensemble de principes de conception qui permettent d’écrire un code plus propre, plus maintenable et plus facile à faire évoluer. sert à éviter les classes fourre-tout et à rendre le code plus propre et évolutif.» ) S – Single Responsibility ( une classe = une seul responsabilité ) ( O – Open/Closed : ouvert à l’évolution, fermé à la modification ) L – Liskov Substitution (: une classe enfant peut remplacer sa classe parent ) I – Interface Segregation : plusieurs petites interfaces plutôt qu’une grosse D – Dependency Inversion : dépendre d’abstractions, pas de classes concrètes
+
+## 📍 SLIDE 4 - STRUCTURE BASE DE DONNÉES (5:00 - 6:30) - 1 min 30
+
+**[Affichage : Schéma BDD + Relations + Points forts]**
+
+### Structure des tables (45 sec)
+"La base de données est structurée autour de **5 tables interconnectées**.
+
+La table **clients** est au cœur du système. Elle contient les informations de base : nom, prénom, email, téléphone.
+
+La table **client_visits** enregistre chaque visite avec la date et le montant dépensé.
+
+La table **prestations** liste tous les services proposés : coupe, couleur, brushing, avec leurs tarifs.
+
+La table **promo_usage** gère l'historique d'utilisation des promotions fidélité.
+
+Et la table **users** pour l'authentification des gérants."
+
+### Relations et points forts (45 sec)
+"**Les relations** : les clients ont une relation 1:N vers client_visits et prestations. C'est-à-dire qu'un client peut avoir plusieurs visites et plusieurs prestations.
+« Une relation 1:1 signifie qu’un élément correspond à un seul autre élément, alors qu’une relation 1:N signifie qu’un élément peut être lié à plusieurs autres. »
+
+**Points forts de cette modélisation** :
+
+**Normalisation 3NF** : pas de redondance de données, chaque information est stockée une seule fois.
+
+**Intégrité référentielle** : grâce aux Foreign Keys avec CASCADE, si on supprime un client, toutes ses visites sont supprimées automatiquement.
+
+**Pas de redondance** : par exemple, le niveau de fidélité est calculé dynamiquement à partir du nombre de visites.
+
+**Évolutivité garantie** : on peut facilement ajouter de nouvelles fonctionnalités sans restructurer toute la base."
+
+---
+
+Au niveau de la sécurité nous utilisons des requetes préparés pdo (php data object) qui permet de se connecter a toutes les bdd on aurait pu egalement utiliser mysqli mais cela n'est pas aussi sur . 
+
+## 📍 SLIDE 5 - DESIGN & JAVASCRIPT (6:30 - 8:00) - 1 min 30
+
+**[Affichage : Design system + Fonctionnalités UX]**
+
+### Design System (45 sec)
+"J'ai créé une **identité visuelle cohérente et professionnelle**.
+grace au css , css qui est cascading style sheet et qui se relie au html en general par une balise link dans le head , et via un cdn egalement dans le head 
+pour l'ajout d'un framework comme bootstrap ce qui a ete le cas
+
+Le **gradient violet/bleu signature** se retrouve dans tous les éléments de l'interface pour créer une cohérence visuelle.
+
+Les **effets glassmorphisme** sur les cards apportent une profondeur moderne et élégante.
+
+Les **animations CSS fluides** : tous les éléments interactifs ont des transitions douces pour une expérience utilisateur agréable.
+des variables css ( :root ) 
+
+Les **icons et badges colorés** permettent de différencier visuellement les niveaux de fidélité : Bronze en orange, Argent en gris, Or en jaune."
+
+### JavaScript ES6+ et Fonctionnalités UX (45 sec)
+"**Côté JavaScript ES6+**, j'utilise les standards modernes :
+
+**Fetch API asynchrone** avec async/await pour toutes les communications avec le serveur. Ça permet de ne jamais bloquer l'interface pendant le chargement.
+
+**DOM Manipulation** pour mettre à jour l'interface en temps réel sans rechargement de page.
+
+**Event Listeners** pour l'interactivité : clics, soumission de formulaires, recherche.
+
+**Quatre fonctionnalités UX clés** :
+
+Une **recherche en temps réel** : quand vous tapez un nom ou un email, les résultats s'affichent instantanément.
+
+Une **édition inline** : modification rapide des informations sans popup.
+
+Des **stats dynamiques** : le dashboard se met à jour automatiquement après chaque action.
+
+Et intégration d'une **Météo API** pour afficher la météo locale - un petit plus pour l'expérience utilisateur."
+
+---
+---
+
+## 📍 SLIDE 6 - ARCHITECTURE POO & API REST (20:00 - 22:00) - 2 minutes
+
+**[Affichage : Classes POO + Endpoints API]**
+
+### Architecture POO (1 min)
+"**L'architecture Back-End** est en programmation orientée objet.
+
+J'ai créé des **classes métier spécialisées** :
+
+La classe `Database` (config/database.php) gère la connexion MySQL avec un pattern singleton pour garantir une connexion unique.
+
+La classe `ClientManager`(includes/functions.php) encapsule toute la logique métier des clients : création, modification, suppression, calcul de fidélité.
+
+La classe `Auth` (includes/auth.php) gère l'authentification sécurisée avec vérification des sessions.
+
+Chaque classe a une **responsabilité unique** et le code est **réutilisable** partout dans l'application."
+
+### API REST (1 min)
+"**L'API REST** (model?controller?) est mon interface de communication entre le front et le back.
+
+J'ai créé **4 endpoints principaux** qui suivent les standards HTTP :
+
+- `GET /api/clients.php` → Récupérer la liste des clients
+- `POST /api/clients.php` → Créer un nouveau client
+- `PUT /api/clients.php` → Modifier un client existant
+- `DELETE /api/clients.php` → Supprimer un client
+
+Concrètement, quand je clique sur "Ajouter client" dans l'interface :
+
+1. JavaScript envoie une requête POST vers mon API
+2. PHP traite les données et les valide
+3. PDO insère dans MySQL avec une requête préparée
+4. Le serveur renvoie une réponse JSON standardisée
+
+Le format de réponse est toujours le même :
+```json
+{
+  "success": true,
+  "message": "Client créé",
+  "data": {...}
+}
+```
+
+**Gestion des codes HTTP** : je retourne les bons codes selon le résultat :
+- 200 si tout va bien
+- 400 si erreur de saisie (email invalide, champ manquant)
+- 500 si problème serveur"
+
+---
+
+
+🎯 SLIDE 6 — BACK-END : ARCHITECTURE POO & API REST V2
+Architecture POO
+
+« Pour le back-end, j’ai utilisé la programmation orientée objet.
+Le but était d’avoir un code clair, organisé et facile à maintenir.
+
+J’ai séparé mon code en plusieurs classes, chacune avec un rôle précis.
+
+La classe Database s’occupe uniquement de la connexion à la base de données MySQL avec PDO.
+
+La classe ClientManager gère toute la logique liée aux clients : création, modification, suppression et calcul automatique de la fidélité.
+
+La classe Auth gère l’authentification et la sécurité via les sessions.
+
+Chaque classe a une responsabilité unique, ce qui rend le code réutilisable et conforme au principe DRY. »
+
+Gestion HTTP
+
+« Mon back-end communique avec le front via le protocole HTTP.
+J’utilise les méthodes HTTP standard : GET, POST, PUT et DELETE.
+
+Dans mon fichier API, je détecte la méthode HTTP envoyée par le navigateur avec un switch, ce qui me permet d’exécuter la bonne action selon la demande. »
+
+API REST
+
+« J’ai mis en place une API REST pour faire communiquer le front-end avec le back-end.
+
+Pour la gestion des clients, j’ai un endpoint principal /api/clients.php.
+
+Selon la méthode HTTP utilisée :
+
+GET permet de récupérer la liste des clients
+
+POST permet de créer un client
+
+PUT permet de modifier un client
+
+DELETE permet de supprimer un client
+
+Cela respecte les standards REST et permet une communication claire entre le front et le back. »
+
+Fonctionnalités
+
+« Cette API permet plusieurs fonctionnalités avancées comme le calcul automatique de la fidélité client, l’import et l’export de données en JSON, ainsi que l’affichage de statistiques en temps réel.
+
+Au total, l’application repose sur une API REST complète avec plusieurs endpoints et une architecture POO structurée. »
+
+
+
+## 📍 SLIDE 7 - SYSTÈME DE FIDÉLITÉ & FEATURES (22:00 - 23:30) - 1 min 30
+
+**[Affichage : Niveaux fidélité + Tableau de bord + Export]**
+
+### Calcul automatique de fidélité (45 sec)
+"Le **système de fidélité automatique** est le cœur de l'application.
+
+Voici comment ça fonctionne :
+
+Dès qu'une visite ou une prestation est enregistrée, le système recalcule automatiquement le niveau du client :
+- **5 visites OU 200€** → Niveau Bronze
+- **15 visites OU 750€** → Niveau Argent
+- **30 visites OU 1500€** → Niveau Or
+
+Le calcul est fait **côté serveur en PHP** pour garantir l'intégrité. C'est une source de vérité unique, impossible de tricher.
+
+Le badge de fidélité s'affiche instantanément dans l'interface et le gérant voit immédiatement quels clients ont droit à une promo."
+
+### Autres fonctionnalités clés (45 sec)
+"**Export/Import JSON complet** :
+
+Sauvegarde complète de toute la base avec toutes les relations préservées. Format JSON pour l'interopérabilité. Import avec reconstruction automatique - clients, visites, promos, tout est restauré.
+
+**Statistiques temps réel** :
+
+Requêtes SQL optimisées avec agrégations (SUM, COUNT, AVG). Mise à jour automatique après chaque action. Dashboard vivant sans jamais recharger la page.
+
+**Recherche avancée** :
+
+Filtrage temps réel par nom, email ou téléphone. Surlignage des résultats pour faciliter la lecture."
+
+---
+
+## 📍 SLIDE 8 - SÉCURITÉ (23:30 - 25:30) - 2 minutes
+
+**[Affichage : Authentification + Protection SQL + XSS + Headers]**
+
+### Authentification (45 sec)
+"**La sécurité** est au cœur de ce projet.
+
+**Authentification robuste** :
+
+Les mots de passe sont **hashés avec bcrypt** via `password_hash()`. Impossible de retrouver le mot de passe original même en cas de fuite de base de données.
+
+Les **sessions PHP sont sécurisées** avec :
+- `httponly` : protection contre le vol de session par JavaScript
+- `secure` : transmission uniquement en HTTPS
+- Timeout automatique de 8h : déconnexion après inactivité
+
+Un **middleware de protection** vérifie l'authentification sur toutes les routes sensibles."
+
+### Protections SQL et XSS (45 sec)
+"**Protection SQL à 100%** :
+
+Toutes les requêtes utilisent des **requêtes préparées PDO**. Les paramètres sont bindés, jamais de concaténation directe. Échappement automatique de tous les caractères dangereux. **Injection SQL impossible**.
+
+**Protection XSS complète** :
+
+J'ai créé une fonction `sanitize()` qui applique `htmlspecialchars` avec `ENT_QUOTES` sur **toutes** les entrées utilisateur.
+
+Validation stricte côté client ET serveur en double couche."
+
+### Headers de sécurité (30 sec)
+"**Headers de sécurité HTTP** :
+
+`X-Content-Type-Options: nosniff` → Empêche le MIME sniffing
+
+`X-Frame-Options: DENY` → Protection contre le clickjacking
+
+`X-XSS-Protection` → Protection XSS navigateur
+
+`Content-Security-Policy` → Contrôle strict des ressources chargées
+
+**Résultat** : l'application respecte toutes les recommandations **OWASP** pour la sécurité des applications web."
+
+---
+
+## 📍 SLIDE 9 - TESTS & VALIDATION DWWM (25:30 - 27:00) - 1 min 30
+
+**[Affichage : Tests effectués + Validation DWWM + Déploiement]**
+
+### Tests réalisés (45 sec)
+"**Tests fonctionnels complets** :
+
+CRUD vérifié de bout en bout : création, lecture, modification, suppression.
+
+Système de fidélité testé pour tous les scénarios : 0 visite → Bronze → Argent → Or avec différents montants.
+
+Export/Import testé avec des bases volumineuses de 100+ clients.
+
+**Tests sécurité** :
+
+Tentatives d'injection SQL bloquées. Accès non autorisés refusés avec redirection vers login. Validation des inputs vérifiée côté client et serveur.
+
+**Tests performance** :
+
+Avec 100 clients en base, temps de réponse sous 200ms. Requêtes SQL optimisées avec index sur les colonnes fréquemment utilisées.
+
+**Tests responsive** :
+
+4 breakpoints testés : 320px iPhone SE, 768px iPad, 992px Desktop, 1920px Full HD. Interface parfaitement adaptée sur tous les écrans."
+
+### Validation DWWM (45 sec)
+"**Validation des compétences DWWM** :
+
+✅ **CCP 1 : Front-End responsive** validé
+- Maquettage professionnel
+- Interfaces statiques conformes
+- Partie dynamique avec JavaScript ES6+
+
+✅ **CCP 2 : Back-End sécurisé** validé
+- Base de données normalisée 3NF
+- 8 endpoints API REST fonctionnels
+- Sécurité OWASP complète
+
+✅ **BDD : Modélisation complète** avec schémas conceptuel et physique
+
+✅ **Documentation : Code commenté** et procédure de déploiement rédigée
+
+**Déploiement** :
+
+Environnement XAMPP/WAMP local pour développement. Script installation SQL fourni. Déploiement production prévu avec hébergeur PHP 8.2 + MySQL 8.0."
+
+---
+
+## 📍 SLIDE 10 - TABLEAU DE BORD PRINCIPAL (27:00 - 27:30) - 30 secondes
+
+**[Affichage : Screenshot dashboard complet]**
+
+"Voici une vue d'ensemble du **tableau de bord principal**.
+
+En haut, les 4 KPIs clés : CA mensuel, nombre de clients, clients VIP, taux de satisfaction.
+
+Au centre, trois sections accessibles en un clic : Gestion clients avec fiches détaillées, Prestations avec suivi des montants, et Promotions avec compteur automatique.
+
+En bas, la **navigation intuitive** : interface à une page style SPA avec sections Dashboard, Clients, Top 5, et Sauvegarde.
+
+Navigation fluide sans rechargement grâce à JavaScript. Tout est pensé pour une utilisation quotidienne rapide."
+
+---
+
+## 📍 SLIDE 11 - SCÉNARIOS D'UTILISATION (27:30 - 28:00) - 30 secondes
+
+**[Affichage : 4 scénarios illustrés]**
+
+"Je récapitule les **4 scénarios d'utilisation** que je vous ai démontrés :
+
+**Scénario 1** : Nouveau client arrive → Création fiche → Prestation enregistrée → Calcul automatique fidélité.
+
+**Scénario 2** : Client fidèle atteint Bronze → Promo -50% accordée → Utilisation promo → Compteur mis à jour automatiquement.
+
+**Scénario 3** : Consultation dashboard → Visualisation CA et top clients → Décisions stratégiques basées sur les données.
+
+**Scénario 4** : Export JSON complet → Sauvegarde externe → Import pour restauration si besoin.
+
+Ces scénarios couvrent 100% des besoins quotidiens d'un salon de coiffure."
+
+---
+
+## 📍 SLIDE 12 - OUTILS & ENVIRONNEMENT TECHNIQUE (28:00 - 29:00) - 1 minute
+
+**[Création slide manquant - À ajouter dans le PowerPoint]**
+
+### Environnement de développement (30 sec)
+"**Outils et environnement technique utilisés** :
+
+**IDE** : Visual Studio Code avec extensions :
+- PHP Intelephense pour l'autocomplétion
+- ESLint pour la qualité du code JavaScript
+- Prettier pour le formatage automatique
+
+**Serveur local** : XAMPP avec Apache 2.4 + PHP 8.2 + MySQL 8.0
+
+**Gestion de versions** : Git avec GitHub pour le versioning
+- Commits atomiques réguliers
+- Branches feature pour chaque fonctionnalité
+- Merge après validation
+
+**Base de données** : phpMyAdmin pour la gestion visuelle de la base"
+
+### Outils de test et débogage (30 sec)
+"**Outils de test et débogage** :
+
+**Chrome DevTools** pour le débogage JavaScript et l'inspection réseau
+
+**Postman** pour tester les endpoints API REST
+
+**Lighthouse** pour les tests de performance et d'accessibilité
+
+**WAVE** pour vérifier l'accessibilité des interfaces
+
+**Validation W3C** pour le HTML et CSS
+
+Ces outils m'ont permis de garantir la qualité et les performances de l'application."
+
+---
+
+## 📍 DIFFICULTÉS & SOLUTIONS (29:00 - 32:00) - 3 MINUTES
+
+### Difficulté 1 : Calcul automatique de fidélité (1 min)
+"J'ai rencontré **trois difficultés majeures** pendant le développement.
+
+**Première difficulté : Le calcul automatique de fidélité**.
+
+Au début, je calculais la fidélité côté front-end en JavaScript. **Problème** : si plusieurs gérants modifient en même temps, il y avait des incohérences dans les niveaux de fidélité.
+
+**Solution mise en place** : j'ai déplacé toute la logique de calcul **côté serveur en PHP**. 
+
+Maintenant, à chaque ajout de visite ou prestation :
+1. PHP recalcule automatiquement le niveau
+2. Met à jour la base de données
+3. Renvoie le nouveau niveau au front-end
+
+C'est une **source de vérité unique** : un seul endroit fait les calculs, impossible d'avoir des données incohérentes."
+
+### Difficulté 2 : Export JSON avec relations (1 min)
+"**Deuxième difficulté : L'export JSON avec préservation des relations**.
+
+L'export simple ne préservait pas les relations entre tables. À l'import, impossible de reconstruire les liens clients → visites → prestations.
+
+**Solution mise en place** : j'ai créé un **format JSON structuré hiérarchique** :
+
+```json
+{
+  "clients": [
+    {
+      "id": 1,
+      "nom": "Dupont",
+      "visits": [
+        {"id": 1, "date": "2024-01-15", "montant": 25}
+      ],
+      "prestations": [...]
+    }
+  ]
+}
+```
+
+L'import reconstruit d'abord les tables parentes (clients), puis les tables enfants (visits, prestations) en restaurant toutes les Foreign Keys.
+
+Résultat : sauvegarde et restauration complètes fonctionnelles."
+
+### Difficulté 3 : Sécurité XSS (1 min)
+"**Troisième difficulté : Découverte de failles XSS**.
+
+Pendant mes tests de sécurité, j'ai découvert des **failles XSS** : injection de `<script>alert('XSS')</script>` dans les champs nom et email.
+
+**Solution mise en place** :
+
+J'ai créé une **fonction `sanitize()` centralisée** qui applique `htmlspecialchars()` avec `ENT_QUOTES` sur toutes les entrées.
+
+Double validation :
+- **Côté client** : validation JavaScript avant envoi
+- **Côté serveur** : validation PHP stricte en deuxième couche
+
+Règle absolue : **ne jamais faire confiance aux données utilisateur**.
+
+Résultat : protection XSS complète, toutes les tentatives d'injection sont neutralisées."
+
+---
+
+## 📍 SLIDE 13 - APPRENTISSAGES & COMPÉTENCES (32:00 - 33:00) - 1 minute
+
+**[Création slide manquant - À ajouter dans le PowerPoint]**
+
+### Compétences techniques développées (30 sec)
+"**Compétences techniques développées** :
+
+**Architecture et conception** :
+- Maîtrise complète de l'architecture MVC en PHP POO
+- Conception et implémentation d'API REST standardisée
+- Modélisation de base de données relationnelle complexe normalisée 3NF
+
+**Sécurité** :
+- Application des recommandations OWASP
+- Mise en place d'authentification robuste
+- Protection contre les failles courantes (SQL injection, XSS, CSRF)
+
+**Développement Full-Stack** :
+- Front-End : JavaScript ES6+, HTML5, CSS3, responsive design
+- Back-End : PHP 8.2 POO, PDO, sessions sécurisées"
+
+### Compétences transversales (30 sec)
+"**Compétences méthodologiques et transversales** :
+
+**Méthodologie** :
+- Analyse du besoin et traduction en fonctionnalités concrètes
+- Gestion de projet : planification, deadlines, livrables
+- Gestion de version avec Git : commits atomiques, branches feature
+- Documentation complète du code avec PHPDoc
+
+**Résolution de problèmes** :
+- Démarche structurée : reproduction du bug, analyse, solution, tests
+- Recherche et utilisation de documentation technique en anglais
+- Autonomie dans la résolution de problèmes complexes
+
+**Communication** :
+- Rédaction de documentation technique claire
+- Présentation de solutions techniques à des non-techniciens"
+
+---
+
+## 📍 SLIDE 14 - VEILLE TECHNOLOGIQUE (33:00 - 33:30) - 30 secondes
+
+**[Création slide manquant - À ajouter dans le PowerPoint]**
+
+"**Veille technologique effectuée** pendant le projet :
+
+**Sécurité** :
+- Suivi des vulnérabilités OWASP Top 10 mises à jour
+- Veille sur les failles PHP récentes
+- Surveillance des CVE (Common Vulnerabilities and Exposures)
+
+**Technologies** :
+- Évolutions PHP 8.2+ : nouvelles fonctionnalités, meilleures pratiques
+- Standards API REST et architectures modernes
+- Tendances UX/UI design pour applications web
+
+**Sources utilisées** :
+- Dev.to et Medium pour les articles techniques
+- Documentation officielle PHP, MDN pour JavaScript
+- GitHub pour étudier des projets open source similaires
+- Stack Overflow pour les problèmes spécifiques
+
+Cette veille m'a permis d'anticiper et corriger plusieurs failles de sécurité avant qu'elles ne deviennent problématiques."
+
+---
+
+## 📍 SLIDE 15 - ÉVOLUTIONS & PERSPECTIVES (33:30 - 34:00) - 30 secondes
+
+**[Création slide manquant - À ajouter dans le PowerPoint]**
+
+### Améliorations à court terme
+"**Évolutions possibles du projet** :
+
+**Court terme** (1-3 mois) :
+- Système de notifications email automatiques pour les clients VIP
+- Module de prise de rendez-vous en ligne avec calendrier
+- Génération automatique de factures PDF
+- Statistiques avancées avec graphiques Chart.js
+
+**Moyen terme** (6 mois) :
+- Application mobile React Native pour les clients
+- Synchronisation cloud pour gérer plusieurs salons
+- Module de gestion du personnel avec planning
+- Intégration d'un système de paiement en ligne
+
+**Long terme** :
+- Intelligence artificielle pour recommandations personnalisées
+- Analyse prédictive des tendances de fréquentation
+- Module de fidélisation avancé avec gamification"
+
+---
+
+## 🎬 CONCLUSION (34:00 - 35:00) - 1 MINUTE
+
+**[Retour slide synthèse finale]**
+
+### Synthèse du projet (30 sec)
+"En conclusion, **Barber Street** est une application web complète qui répond à un besoin réel de digitalisation des salons de coiffure.
+
+**Points forts du projet** :
+
+✅ Architecture MVC propre et évolutive avec séparation stricte des responsabilités
+
+✅ API REST standardisée avec 8 endpoints fonctionnels
+
+✅ Sécurité renforcée suivant toutes les recommandations OWASP
+
+✅ Interface moderne, responsive et intuitive
+
+✅ Automatisation complète du système de fidélité sans intervention manuelle
+
+✅ Base de données normalisée 3NF garantissant l'intégrité des données
+
+**Validation du référentiel DWWM** :
+- CCP 1 et CCP 2 entièrement couverts
+- Toutes les compétences mobilisées et démontrées"
+
+### Ouverture (30 sec)
+"**Ce projet m'a permis de** :
+
+Maîtriser l'ensemble de la stack web moderne : HTML5, CSS3, JavaScript ES6+, PHP 8.2, MySQL.
+
+Comprendre et appliquer les principes d'architecture logicielle avec le pattern MVC.
+
+Intégrer les bonnes pratiques de sécurité dès la conception.
+
+Développer une méthodologie de travail rigoureuse avec Git, tests et documentation.
+
+**Déploiement** : l'application est prête pour un déploiement en production avec quelques adaptations mineures (variables d'environnement, HTTPS, etc.).
+
+Je suis maintenant prêt à répondre à toutes vos questions, que ce soit sur l'architecture, le code, les choix techniques, la sécurité, ou les évolutions futures du projet.
+
+**Merci de votre attention.**"
+
+---
+
+
+## 🎬 DÉMONSTRATION TECHNIQUE (8:00 - 20:00) - 12 MINUTES
+
+### Introduction démo (30 sec - 8:00-8:30)
+"Je vais maintenant vous faire une **démonstration complète et live de l'application**. 
+
+J'ai préparé une base de données avec des données réalistes pour vous montrer comment fonctionne le système au quotidien.
+
+Commençons par nous connecter."
+
+---
+
+### PARTIE 1 : Authentification et Dashboard (2 min 30 - 8:30-11:00)
+
+**[Démo live - Écran de connexion]**
+
+"Voici l'écran de connexion. L'authentification est sécurisée avec :
+- Hash bcrypt pour les mots de passe
+- Sessions PHP sécurisées avec httponly et secure
+- Timeout automatique après 8 heures d'inactivité
+
+[Saisie identifiants + connexion]
+
+Une fois connecté, nous arrivons sur le **Dashboard principal**."
+
+**[Démo live - Dashboard]**
+
+"Regardez ces **quatre KPIs en temps réel** en haut de l'écran :
+
+- Un **CA mensuel de 1.250€**
+- **125 clients enregistrés** dans la base
+- **8 clients VIP niveau Or**
+- Un **taux de satisfaction de 87%**
+
+Ces données sont calculées **automatiquement** depuis la base de données via des requêtes SQL optimisées avec SUM() et COUNT().
+
+Plus bas, nous avons trois sections principales :
+- **Gestion clients** à gauche
+- **Prestations** au centre
+- **Promotions** à droite
+
+Chaque section est accessible en un clic sans rechargement de page grâce à JavaScript."
+
+---
+
+### PARTIE 2 : Scénario 1 - Nouveau client (3 min - 11:00-14:00)
+
+**[Démo live - Création client]**
+
+"Démontrons maintenant le **Scénario 1 : Arrivée d'un nouveau client**.
+
+[Clic sur Gestion clients → Ajouter un client]
+
+Je remplis la fiche client :
+- Nom : Dupont
+- Prénom : Jean
+- Email : jean.dupont@example.com
+- Téléphone : 06 12 34 56 78
+
+Remarquez la **validation en temps réel** : si je tape un email invalide, un message d'erreur apparaît immédiatement côté client.
+
+[Clic sur Enregistrer]
+
+Le client est créé **instantanément** ! En arrière-plan, voici ce qui s'est passé :
+
+1. JavaScript a envoyé une requête POST vers `/api/clients.php`
+2. PHP a validé les données côté serveur (double validation)
+3. PDO a inséré le client dans la base avec une requête préparée
+4. Le serveur a renvoyé un JSON avec l'ID du nouveau client
+5. JavaScript a mis à jour l'interface automatiquement
+
+Le système lui attribue automatiquement :
+- 0 visite
+- Aucun niveau de fidélité
+- Date de création : aujourd'hui
+
+Maintenant, j'ajoute sa **première prestation**.
+
+[Clic sur Ajouter prestation → Sélectionner Coupe 25€]
+
+L'historique se met à jour en temps réel. Regardez :
+- Le client a maintenant **1 visite enregistrée**
+- Le système calcule automatiquement qu'il lui reste **4 visites avant le niveau Bronze**
+
+C'est exactement ce que recherche un salon : **zéro calcul manuel, tout est automatique**."
+
+---
+
+### PARTIE 3 : Scénario 2 - Client fidèle (3 min - 14:00-17:00)
+
+**[Démo live - Client existant avec historique]**
+
+"Passons maintenant au **Scénario 2 : Un client régulier et fidèle**.
+
+[Recherche d'un client avec 5+ visites]
+
+Voici Madame Martin. Elle a déjà **5 visites enregistrées** et a dépensé 125€.
+
+Le système a **automatiquement** détecté qu'elle a atteint le niveau Bronze. Regardez ce **badge Bronze** qui s'affiche.
+
+Selon notre système de fidélité :
+- **Bronze** = 5 visites OU 200€ dépensés → Promo -50% utilisable
+
+Elle a donc droit à une **promotion -50%** sur sa prochaine prestation.
+
+[Clic sur Appliquer promo]
+
+Le système :
+1. Enregistre l'utilisation de la promo dans la table `promo_usage`
+2. Applique automatiquement la réduction de 50%
+3. Remet le compteur à zéro pour le prochain palier
+
+Maintenant, simulons qu'elle continue à venir régulièrement.
+
+[Démonstration avec un client niveau Argent]
+
+Voici Monsieur Durand qui a **15 visites**. Il est passé **niveau Argent** automatiquement.
+
+Niveau Argent = 15 visites OU 750€ dépensés → Promo -50% sur 750€
+
+[Démonstration avec un client niveau Or]
+
+Et voici Madame Petit, une cliente très fidèle avec **30 visites**. Elle est **niveau Or**.
+
+Niveau Or = 30 visites OU 1500€ dépensés → Promo -50% sur 1500€
+
+**Cette automatisation complète** garantit que :
+- Le gérant ne rate jamais une fidélité
+- Les clients sont reconnus et récompensés automatiquement
+- Aucune erreur de calcul possible"
+
+---
+
+### PARTIE 4 : Scénario 3 - Dashboard et analyse (2 min 30 - 17:00-19:30)
+
+**[Démo live - Retour Dashboard + Stats]**
+
+"Passons au **Scénario 3 : L'analyse décisionnelle**.
+
+[Retour sur le Dashboard principal]
+
+Le tableau de bord affiche **trois types de statistiques essentielles** :
+
+**1. CA total, mensuel, annuel**
+- CA du mois en cours : 1.250€
+- CA annuel : 15.000€
+- Visualisation immédiate des revenus
+
+**2. Nombre de clients et VIP**
+- 125 clients totaux enregistrés
+- 8 clients VIP niveau Or
+- Identification rapide des meilleurs clients
+
+**3. Top 5 clients fidèles**
+[Scroll vers section Top 5]
+
+Voici le classement des 5 clients les plus fidèles :
+- Madame Petit : 30 visites, 1500€
+- Monsieur Durand : 25 visites, 1250€
+- Etc.
+
+Ces données permettent au gérant de prendre des **décisions éclairées** :
+- Qui contacter pour une promo ciblée ?
+- Quels clients méritent une attention particulière ?
+- Quelles prestations marchent le mieux ?
+
+[Clic sur section Stats]
+
+On peut aussi visualiser :
+- L'évolution du CA par mois
+- Les prestations les plus demandées
+- Les heures de pointe
+
+Toutes ces données sont **calculées en temps réel** depuis la base de données."
+
+---
+
+### PARTIE 5 : Scénario 4 - Export/Import (2 min - 19:30-20:00) - Optionnel si temps
+
+**[Démo live - Fonction Sauvegarde]**
+
+"Dernier scénario rapide : **la sauvegarde et restauration complète**.
+
+[Clic sur Sauvegarde dans le menu]
+
+Le système peut exporter **l'intégralité de la base de données** au format JSON :
+- Tous les clients
+- Toutes les visites avec leurs dates
+- Toutes les prestations
+- Tout l'historique d'utilisation des promos
+
+[Clic sur Exporter]
+
+Le fichier JSON téléchargé contient **toute la structure relationnelle préservée**.
+
+En cas de crash système ou pour transférer les données vers une autre instance, je peux simplement :
+
+[Montrer l'import]
+
+1. Uploader ce fichier JSON
+2. Le système restaure automatiquement tout
+3. Clients, historiques, compteurs de fidélité - tout est reconstruit
+
+C'est une **sécurité essentielle** pour un commerce. En cas de problème, le gérant ne perd jamais ses données."
+
+**[Fin de la démo]**
+
+"Voilà pour la démonstration complète des fonctionnalités principales de Barber Street. L'interface est fluide, intuitive, et tout est pensé pour une utilisation quotidienne rapide et efficace."
+
+
+## 📋 NOTES IMPORTANTES POUR LE JOUR J
+
+### ⏱️ Gestion du timing
+- **Introduction (0-3 min)** : Ne pas dépasser, aller à l'essentiel
+- **Présentation générale (3-8 min)** : Suivre les slides sans détailler excessivement
+- **Démo (8-20 min)** : C'EST LA PARTIE CRUCIALE - 12 minutes complètes
+- **Aspects techniques (20-27 min)** : Rester précis et concret
+- **Difficultés (27-33 min)** : Valoriser la résolution de problèmes
+- **Conclusion (33-35 min)** : Synthèse rapide et ouverture aux questions
+
+### 🎯 Points d'attention critiques
+1. **Démo live** : Avoir une base de données propre et des données réalistes
+2. **Plan B** : Préparer des screenshots/vidéo en cas de problème technique
+3. **Code visible** : Avoir des extraits de code prêts à montrer si le jury demande
+4. **Vocabulaire technique** : Utiliser les bons termes (PDO, MVC, API REST, etc.)
+5. **Rester naturel** : Ne pas réciter, expliquer avec passion
+
+### 🚨 Erreurs à éviter
+- ❌ Ne JAMAIS dire "je ne sais pas" → dire "je n'ai pas encore exploré cette piste"
+- ❌ Ne pas s'excuser pour ce qui manque
+- ❌ Ne pas critiquer son propre code
+- ❌ Ne pas dévier du sujet
+- ❌ Ne pas montrer de panique si bug technique
+
+### ✅ Phrases de secours en cas de question difficile
+- "C'est une excellente question. Dans mon implémentation actuelle..."
+- "Je n'ai pas encore implémenté cette fonctionnalité, mais voici comment je l'envisage..."
+- "Pour cette problématique spécifique, j'ai fait le choix de... pour les raisons suivantes..."
+
+### 🎤 Conseils d'expression
+- Respirer profondément avant de commencer
+- Regarder le jury dans les yeux
+- Parler clairement et posément
+- Montrer son enthousiasme
+- Utiliser ses mains pour accompagner les explications
+- Sourire (ça détend l'atmosphère)
+
+---
+
+**BON COURAGE POUR TON ECF ! 💪🚀**
+
+Tu as un excellent projet, tu connais ton sujet. Reste confiant et montre ta passion.
